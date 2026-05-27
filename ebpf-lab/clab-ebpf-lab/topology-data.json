@@ -1,0 +1,105 @@
+{
+  "name": "ebpf-lab",
+  "type": "clab",
+  "clab": {
+    "config": {
+      "prefix": "clab",
+      "mgmt": {
+        "network": "clab",
+        "bridge": "br-878c8457b4bb",
+        "ipv4-subnet": "172.20.20.0/24",
+        "ipv4-gw": "172.20.20.1",
+        "ipv6-subnet": "3fff:172:20:20::/64",
+        "ipv6-gw": "3fff:172:20:20::1",
+        "external-access": true
+      }
+    }
+  },
+  "ssh-pub-keys": [],
+  "nodes": {
+    "node-a": {
+      "index": "0",
+      "shortname": "node-a",
+      "longname": "clab-ebpf-lab-node-a",
+      "fqdn": "node-a.ebpf-lab.io",
+      "group": "",
+      "labdir": "/home/Nicolas/ebpf-lab/clab-ebpf-lab/node-a",
+      "kind": "linux",
+      "image": "nicolaka/netshoot:latest",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.3",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::3",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "9e070d2",
+        "clab-mgmt-net-bridge": "br-878c8457b4bb",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/Nicolas/ebpf-lab/clab-ebpf-lab/node-a",
+        "clab-node-longname": "clab-ebpf-lab-node-a",
+        "clab-node-name": "node-a",
+        "clab-node-type": "",
+        "clab-owner": "root",
+        "clab-topo-file": "/home/Nicolas/ebpf-lab/lab-ebpf.clab.yml",
+        "containerlab": "ebpf-lab"
+      },
+      "port-bindings": [
+      ]
+    },
+    "node-b": {
+      "index": "1",
+      "shortname": "node-b",
+      "longname": "clab-ebpf-lab-node-b",
+      "fqdn": "node-b.ebpf-lab.io",
+      "group": "",
+      "labdir": "/home/Nicolas/ebpf-lab/clab-ebpf-lab/node-b",
+      "kind": "linux",
+      "image": "nicolaka/netshoot:latest",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.2",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::2",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "9e070d2",
+        "clab-mgmt-net-bridge": "br-878c8457b4bb",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/Nicolas/ebpf-lab/clab-ebpf-lab/node-b",
+        "clab-node-longname": "clab-ebpf-lab-node-b",
+        "clab-node-name": "node-b",
+        "clab-node-type": "",
+        "clab-owner": "root",
+        "clab-topo-file": "/home/Nicolas/ebpf-lab/lab-ebpf.clab.yml",
+        "containerlab": "ebpf-lab"
+      },
+      "port-bindings": [
+      ]
+    }
+  },
+  "links": [
+    {
+      "endpoints": {
+        "a": {
+          "node": "node-a",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:63:44:85",
+          "peer": "z"
+        },
+        "z": {
+          "node": "node-b",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:33:58:37",
+          "peer": "a"
+        }
+      }
+    }
+  ]
+}
